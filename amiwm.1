@@ -556,10 +556,18 @@ Module "Keyboard" "Meta<M>:all:rotatescreens\e
 .Ed
 .
 .Ss Filesystem module
-This is an april fools joke module,
-but at least it's a starting point for building out an icon on the desktop!
+This module scans the mounted filesystems on your computer and creates xdg-open shortcuts for them on the desktop. Currently, unlike a real Amiga, it does not actively scan for changes, so removable media is a little rough right now.
+.
+.Pp
+The syntax for the module is as follows, where the names in between the colons are the icon paths for each block device type. To omit filesystems from a type of block device from creating icons, enter a single space " " in place of the icon path.
 .Bd -literal -offset indent
-Module "Filesystem" "/path/to/open"
+Module "Filesystem" "ram:internal:removable:optical"
+.Ed
+.
+.Pp
+For example, to show only RAM disks and internal drives, with the MagicWB icon pack:
+.Bd -literal -offset indent
+Module "Filesystem" "XEN-Icons/SPECIAL/Devices/Ram-Disk.info:XEN-Icons/SPECIAL/Devices/Harddisk.info: : "
 .Ed
 .
 .Ss Launcher module
